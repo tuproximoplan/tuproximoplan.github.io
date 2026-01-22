@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tuproximoplan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9fbfd;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(rgba(0, 90, 150, 0.85), rgba(0, 70, 120, 0.9)), url('https://images.unsplash.com/photo-1530122033977-f4252a24e51d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+    }
+    header h1 {
+      font-size: 2.9rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    header p {
+      font-size: 1.35rem;
+      opacity: 0.95;
+      max-width: 750px;
+      margin: 0 auto;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+    .header-buttons {
+      margin-top: 1.5rem;
+    }
+    main {
+      max-width: 950px;
+      margin: 2.8rem auto;
+      padding: 0 1.8rem;
+    }
+    .section {
+      background: white;
+      padding: 2.2rem;
+      margin-bottom: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      border-left: 5px solid #0ea5e9;
+    }
+    .section h2 {
+      color: #0284c7;
+      margin-bottom: 1.4rem;
+      font-size: 2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 1.2rem 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .about-us {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+      min-width: 280px;
+      font-size: 1.05rem;
+    }
+    .blog-entry, .trip-item {
+      margin: 1.4rem 0;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .blog-entry:last-child, .trip-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .blog-entry h3, .trip-item h3 {
+      color: #0284c7;
+      margin: 0.9rem 0 0.6rem;
+      font-size: 1.35rem;
+    }
+    .highlight {
+      background: #ecfeff;
+      padding: 1.4rem;
+      border-radius: 12px;
+      margin: 1.4rem 0;
+      border-left: 4px solid #0ea5e9;
+    }
+    .btn {
+      display: inline-block;
+      background: #0ea5e9;
+      color: white;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 32px;
+      font-weight: bold;
+      margin-top: 1.3rem;
+      transition: all 0.3s ease;
+      font-size: 1.05rem;
+    }
+    .btn:hover {
+      background: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+    }
+    .whatsapp-link {
+      background: #25D366;
+    }
+    .whatsapp-link:hover {
+      background: #128C7E;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+
+    /* COMPROMISOS */
+    .commitments {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .commitment {
+      text-align: center;
+      padding: 1rem;
+      background: #f0f9ff;
+      border-radius: 10px;
+    }
+    .commitment strong {
+      color: #0284c7;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* LLAMADA FINAL */
+    .final-cta {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      border-radius: 16px;
+      margin-bottom: 2.5rem;
+    }
+    .final-cta h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .final-cta p {
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+    .final-btn {
+      background: white;
+      color: #0284c7;
+      font-weight: bold;
+      padding: 16px 40px;
+      font-size: 1.15rem;
+      border-radius: 32px;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+    .final-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: #64748b;
+      font-size: 1.05rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✈️ Tuproximoplan</h1>
+    <p>Por Álvaro y Alba — una pareja que viaja junta y te invita a descubrir el mundo</p>
+    
+    <div class="header-buttons">
+      <a href="#blog-viajes" class="btn" style="background: #8b5cf6; padding: 12px 32px; font-size: 1.1rem; display: inline-block;">
+        📖 Lee nuestro blog de viajes
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="section">
+      <h2>📩 ¿Quieres planificar tu propio viaje?</h2>
+      <p>Te ayudamos a diseñar un itinerario hecho a tu medida, con consejos reales, alojamientos económicos y rutas probadas por nosotros.</p>
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mapa y mochila" class="photo">
+      
+      <p><strong>📧 Escríbenos por correo:</strong><br>
+        <a href="mailto:proximoplan.equipo@gmail.com" style="color:#0284c7; font-weight:bold;">proximoplan.equipo@gmail.com</a>
+      </p>
+      <p><strong>💬 ¿Prefieres WhatsApp?</strong><br>
+        Únete a nuestra comunidad para consultas rápidas y novedades:<br>
+        <a href="https://chat.whatsapp.com/JckgpCPigP6Bn0qaslgFDR" target="_blank" class="btn whatsapp-link" style="margin-top:1rem; display:inline-block;">Ir al grupo de WhatsApp</a>
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>👋 ¿Quiénes somos?</h2>
+      <div class="about-us">
+        <div class="about-text">
+          <p>Somos <strong>Álvaro y Alba</strong>, una pareja que lleva años viajando juntos por el mundo con mochilas, presupuesto ajustado y mucha curiosidad.</p>
+          <p>No creemos en los viajes de folleto, sino en los encuentros reales: tomar té con una familia en el Atlas, perderse en un mercado de Lisboa o dormir bajo las estrellas en el desierto.</p>
+          <p>Por eso creamos <strong>Tuproximoplan</strong>: para ayudarte a viajar de forma auténtica, segura y sin sorpresas. ¡Todo probado por nosotros!</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pareja viajando" class="photo" style="height:200px; margin:0;">
+      </div>
+    </div>
+
+    <!-- BLOG DE VIAJES PERSONAL -->
+    <div id="blog-viajes" class="section">
+      <h2>📖 Nuestro blog de viajes: historias reales, escritas con el corazón</h2>
+      <p style="font-size: 1.1rem; margin-bottom: 1.8rem; color: #334155;">
+        Desde que empezamos a viajar juntos, cada rincón del mundo nos ha dejado una huella. Aquí no vendemos folletos: 
+        te contamos cómo <em>realmente</em> es dormir en un riad en Fez, perderse en un mercado de Singapur o ver el amanecer en las Maldivas... 
+        con mochila, presupuesto ajustado y mucho amor.
+      </p>
+
+      <div class="blog-entry">
+        <h3>🇲🇦 Marruecos – Donde el tiempo se detiene</h3>
+        <p>Recuerda aquella noche en el desierto, Alba? Las estrellas tan cerca que parecían caer sobre nuestras cabezas, el silencio roto solo por el canto de un anciano bereber... En Marruecos no solo recorrimos medinas, sino que aprendimos a cocinar tajine con una abuela en Chefchaouen y a regatear sin ofender (¡todo un arte!). Si vas, no te pierdas el té con menta en una azotea de Fez al atardecer.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇵🇹 Madeira – La isla que cura el alma</h3>
+        <p>Caminar por las levadas al amanecer, con el mar al fondo y el olor a laurel en el aire, es algo que no se olvida. Dormimos en una casa rural donde el dueño nos sirvió vino de malvasía hecho por su abuelo. Madeira no es solo paisaje: es paz, es verde, es volver a respirar.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇲🇻 Maldivas – Sí, ¡al alcance de todos!</h3>
+        <p>No necesitas un yate ni un resort de lujo. Nosotros encontramos una guesthouse local en un atolón pequeño, donde por 40€/noche teníamos playa privada y snorkel con tortugas al salir de la habitación. El secreto: ir en temporada baja y evitar las islas turísticas. Te enseñamos cómo.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇨🇳 China – Entre dragones y ciudades futuristas</h3>
+        <p>De la Gran Muralla cubierta de niebla a los rascacielos iluminados de Shanghái, China es un país de contrastes extremos. Comimos dumplings en puestos callejeros por 1€, navegamos por el río Li entre montañas de cuento y nos perdimos (felizmente) en los callejones de Beijing. Un viaje que desafía todos tus sentidos.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇨🇴 Colombia – Alegría pura</h3>
+        <p>Cartagena al atardecer, el café en Salento, el ritmo de la salsa en Cali... Colombia nos recibió con los brazos abiertos. Dormimos en fincas cafeteras, bailamos hasta el amanecer y comimos arepas que aún soñamos. Es un país que te abraza y no te suelta.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇮🇹 Italia – Amor en cada esquina</h3>
+        <p>Roma no se visita, se vive. Nos sentamos en la Fontana di Trevi con un helado a medianoche, probamos pasta hecha por nonnas en Trastevere y nos enamoramos de Venecia en invierno, cuando no hay turistas. Italia es eso: belleza, sabor y romance en cada rincón.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇫🇷 París – Más allá de la Torre Eiffel</h3>
+        <p>Sí, subimos a la Torre... pero lo mejor fue desayunar croissants en un café del Barrio Latino, perderse en el Père Lachaise al atardecer y cenar en un bistró escondido en Montmartre. París no es solo postales: es literatura, arte y ese aire bohemio que te hace sentir poeta.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇦🇹 Viena & 🇭🇺 Budapest – Dos joyas del Danubio</h3>
+        <p>En Viena tomamos café con pastel Sacher mientras escuchábamos ópera en la radio de un viejo local. En Budapest, nos bañamos en los baños termales Széchenyi al atardecer, con el vapor subiendo entre risas y copas de vino. Ambas ciudades tienen elegancia, historia... y un alma profundamente europea.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇦🇱 Albania – El secreto mejor guardado</h3>
+        <p>Nadie nos creía cuando decíamos que íbamos a Albania. Pero allí descubrimos playas más limpias que en Grecia, montañas salvajes y gente que nos invitaba a cenar sin conocernos. Ksamil es el Caribe balcánico, y Tirana, una ciudad vibrante llena de arte callejero. ¡El mejor descubrimiento de los últimos años!</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇸🇬 Singapur – Futuro y tradición en equilibrio</h3>
+        <p>Entre rascacielos verticales y jardines flotantes, Singapur es una ciudad que parece salida de una película. Pero lo más mágico fue el barrio chino al amanecer, los puestos de comida callejera (¡los mejores noodles por 2€!) y el respeto absoluto por todas las culturas. Orden, limpieza y sabor en cada esquina.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇲🇹 Malta – Historia en cada piedra</h3>
+        <p>Buceamos en aguas cristalinas donde descansan pecios romanos, caminamos por fortalezas construidas por los Caballeros Templarios y cenamos en cuevas convertidas en restaurantes. Malta es pequeña, pero intensa. Ideal para una escapada con sabor medieval y mediterráneo.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇮🇩 Indonesia (Bali y más) – Espiritualidad y selva</h3>
+        <p>Bali es solo la puerta. Fuimos más allá: a las islas Komodo, a los arrozales de Ubud al amanecer, a templos escondidos en la jungla. Participamos en una ceremonia hindú, aprendimos a hacer ofrendas y dormimos en cabañas con el sonido de los monos. Indonesia te conecta con algo más grande.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇵🇫 Polinesia Francesa – El paraíso existe</h3>
+        <p>Bora Bora no es un sueño: es real. Agua turquesa, motus privados, atardeceres que derriten el alma. Sí, es caro... pero encontramos una forma de ir en temporada baja y alojarnos en pensiones locales. Nadar con rayas mantas fue una experiencia casi espiritual.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇺🇸 Estados Unidos – Carretera y libertad</h3>
+        <p>Alquilamos una furgoneta y cruzamos el país: desde los cañones de Utah hasta las luces de Nueva York, pasando por el jazz de Nueva Orleans. Lo mejor no fueron los monumentos, sino las conversaciones con desconocidos en gasolineras del medio oeste. EE.UU. es diversidad pura.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇹🇿 Zanzíbar – Especias, coral y sol</h3>
+        <p>Stone Town nos atrapó con sus callejones laberínticos y el olor a clavo y canela. Pero fue en Nungwi donde el tiempo se paró: playa blanca, agua transparente y snorkel con tortugas. Cenamos pescado fresco en la arena, bajo las estrellas. África, Arabia y el Índico en una sola isla.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇦🇪 Dubái – Contrastes extremos</h3>
+        <p>Sí, hay rascacielos y lujo... pero también desiertos infinitos donde acampamos con beduinos y cenamos dátiles bajo un cielo estrellado. Lo más impactante: ver cómo conviven modernidad extrema y tradición milenaria. Ideal para una escapada corta con toque exótico.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇺🇸 Alaska – Naturaleza en estado puro</h3>
+        <p>Ballenas saltando junto al barco, osos pardos pescando salmón, glaciares que truenan al desprenderse... Alaska es humildad. Dormimos en cabañas de madera, hicimos senderismo en Denali y vimos la aurora boreal en septiembre. Un viaje para reconectar con lo esencial.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇯🇵 Japón – Donde todo tiene sentido</h3>
+        <p>De los templos zen de Kioto a los neones de Tokio, Japón es orden, belleza y respeto. Tomamos té con una maestra en una casa de madera, nos bañamos en onsen rodeados de nieve y comimos sushi en el mercado de Tsukiji al amanecer. Un país que te enseña a mirar con calma.</p>
+      </div>
+
+      <div class="blog-entry">
+        <h3>🇬🇷 Grecia – Mitología hecha realidad</h3>
+        <p>Santorini al atardecer es cliché... pero no por eso menos mágico. Pero nuestro corazón se quedó en Meteora, con sus monasterios colgando de las nubes, y en las islas menores, donde los pescadores aún cantan en las tabernas. Grecia es luz, mar y filosofía en cada rincón.</p>
+      </div>
+
+      <p style="margin-top: 2rem; font-style: italic; color: #0284c7;">
+        Estas son solo algunas de nuestras historias. ¿Quieres vivir la tuya?
+        <br>
+        <a href="https://chat.whatsapp.com/JckgpCPigP6Bn0qaslgFDR" class="btn whatsapp-link" style="margin-top: 1rem; display: inline-block;">Únete a nuestro próximo viaje</a>
+      </p>
+    </div>
+
+    <!-- COMPROMISOS -->
+    <div class="section">
+      <h2>🔒 Nuestro compromiso contigo</h2>
+      <div class="commitments">
+        <div class="commitment">
+          <strong>👥 Grupos pequeños</strong>
+          Máximo 10 personas
+        </div>
+        <div class="commitment">
+          <strong>📞 Asistencia 24/7</strong>
+          Durante todo el viaje
+        </div>
+        <div class="commitment">
+          <strong>🔄 Cancelación flexible</strong>
+          Hasta 15 días antes
+        </div>
+        <div class="commitment">
+          <strong>🇪🇸 Guías en español</strong>
+          Locales y apasionados
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCAPADAS CORTAS -->
+    <div class="section">
+      <h2>🚀 Escapadas cortas (hasta 5 días)</h2>
+      <p>¿Tienes un puente o unos días libres? Estos viajes están pensados para desconectar rápido, sin gastar de más y con todo organizado por nosotros.</p>
+
+      <div class="trip-item">
+        <h3>🇲🇦 Marruecos Express – 5 días / 225€</h3>
+        <p>Fez, Chefchaouen y desierto del Sahara en solo 5 días. Incluye transporte desde Tánger, alojamiento en riads, desayunos y guía local en español.</p>
+      </div>
+
+      <div class="trip-item">
+        <h3>🇵🇹 Oporto & Costa – 4 días / 199€</h3>
+        <p>Vino, río Duero, playas escondidas y fado. Dormimos en un hostal con vistas y cenamos en tascas locales.</p>
+      </div>
+
+      <div class="trip-item">
+        <h3>🇦🇱 Tirana & Lagos – 5 días / 199€</h3>
+        <p>Capital vibrante + lagos de montaña en el sur. Perfecto para naturaleza, historia y gastronomía balcánica.</p>
+      </div>
+
+      <a href="https://chat.whatsapp.com/JckgpCPigP6Bn0qaslgFDR" target="_blank" class="btn whatsapp-link">Ver próximas fechas en WhatsApp</a>
+    </div>
+
+    <!-- VIAJES EN GRUPO -->
+    <div class="section">
+      <h2>✨ Próximos destinos en grupo</h2>
+      <p>Viajes pequeños, experiencias grandes. Todo incluido, sin sorpresas, con Álvaro y Alba.</p>
+      
+      <div class="highlight">
+        <h3>🇲🇦 Marruecos – 7 días / 298€</h3>
+        <p>Explora el laberinto azul de Chefchaouen, cocina tajine en Fez, duerme en una jaima en el Sahara y recorre las dunas en camello al atardecer. ¡Incluye cena con música gnawa!</p>
+      </div>
+
+      <div class="highlight">
+        <h3>🇦🇱 Albania – 6 días / 250€</h3>
+        <p>Navega por las "Maldivas del Mediterráneo" en Ksamil, camina por el Cañón de Osumi, visita bunkers comunistas y disfruta de vino casero en un pueblo de montaña con vistas al lago Ohrid.</p>
+      </div>
+
+      <div class="highlight">
+        <h3>🇵🇹 Portugal – 8 días / 300€</h3>
+        <p>Surfea en Nazaré, degusta vino en Oporto, explora palacios en Sintra y relájate en playas vírgenes del Algarve. Incluye cata de vinos y cena de despedida con fado en vivo.</p>
+      </div>
+
+      <div class="highlight">
+        <h3>🇬🇪 Georgia – 7 días / 311€</h3>
+        <p>Camina entre monasterios colgantes en Kazbegi, prueba vino natural en una bodega familiar, bañate en aguas termales y disfruta de un banquete tradicional con tamada (brindis infinitos).</p>
+      </div>
+
+      <p>¿Listo para vivirlo tú también?</p>
+      <a href="https://chat.whatsapp.com/JckgpCPigP6Bn0qaslgFDR" target="_blank" class="btn whatsapp-link">Únete al grupo de WhatsApp</a>
+    </div>
+
+    <!-- LLAMADA FINAL -->
+    <div class="final-cta">
+      <h2>¿Te vienes en la próxima aventura?</h2>
+      <p>Plazas limitadas. Grupos pequeños. Experiencias inolvidables.</p>
+      <a href="https://chat.whatsapp.com/JckgpCPigP6Bn0qaslgFDR" target="_blank" class="final-btn">Reserva tu plaza ahora</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Tuproximoplan • Hecho con ❤️ por Álvaro y Alba</p>
+  </footer>
+
+</body>
+</html>
